@@ -2,6 +2,8 @@
 
 **Reconstructed entry commit** `467d992c37abc063542117e0fdaa4182c9ecd3b4`
 
+[Submission repository](https://github.com/KyPython/ple-submission-agy-gemini) · [Exact revision](https://github.com/KyPython/ple-submission-agy-gemini/commit/467d992c37abc063542117e0fdaa4182c9ecd3b4)
+
 An electrical takeoff passed basic file checks with **52 devices** on a sheet that supported **51**. That one discrepancy shows what the Antigravity CLI and Gemini 4 Argon harness missed. It could open drawings and produce a complete archive, but it had no check that traced each reported quantity back to the source revision. Across the 29 public dev tasks, the original harness produced three usable exports and averaged **0.052074**. The case study follows the mismatch from drawing to archive and identifies the check that could catch it on a future run.
 
 ## Approach
@@ -56,4 +58,4 @@ The next experiment would use a small fixed set of public dev tasks. For each ta
 
 The entry commit reconstructs the top-level run harness from the manifest's Git blob IDs and modes. The committed artifact subtree matches the preserved export byte for byte. The cooling-water export records a separate tree hash. Its original export metadata identifies one difference from the reconstructed tree, in `tests/test_pdf_inspection.py`. The runtime files match across both trees. The kit reported the earlier-tree warning and counted the export as usable.
 
-On the exact reconstruction listed above, all 31 harness unit tests passed. The kit built the container, reached a mock model through the egress proxy, and confirmed that the server accepted a WebSocket connection. Artifact validation accepted the pack with the earlier-tree warning and found no edited or refused exports. A separate live check stopped before the smoke task when the Vertex model endpoint returned a billing-related HTTP 403. Stage 1 acceptance remains unverified. The scores in this writeup are historical public dev results. PLE reports hidden-test rankings separately. [PLE artifact rules](https://github.com/google-research/ple/blob/main/docs/artifacts.md) · [PLE benchmark leaderboard](https://ple-bench.com/leaderboard)
+On the exact reconstruction listed above, all 31 harness unit tests passed. In the live local smoke, the harness wrote the expected file and returned `done` in 459 seconds. The local proxy routed Antigravity's two auxiliary model names to the same Gemini 4 Argon endpoint and translated their legacy thinking settings. Hosted evaluator compatibility remains unverified. Artifact validation accepted the pack with the earlier-tree warning and found no edited or refused exports. The scores in this writeup are historical public dev results. PLE reports hidden-test rankings separately. [PLE artifact rules](https://github.com/google-research/ple/blob/main/docs/artifacts.md) · [PLE benchmark leaderboard](https://ple-bench.com/leaderboard)

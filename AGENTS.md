@@ -1,6 +1,6 @@
 # Physical-Engineering's Last Exam — Agent Operating Doctrine
 
-**Last updated:** 2026-11-16
+**Last updated:** 2026-11-28
 **Local root:** `/Users/ky/physical-engineering`
 **Canonical entry:** `/Users/ky/physical-engineering/agy-gemini` on `feat/frontier-stage1-readiness`
 **GitHub:** https://github.com/KyPython/ple-submission-agy-gemini
@@ -20,7 +20,7 @@ Final submission deadline: 5 January 2027. Hidden test ranking is a later stage.
 Work in `agy-gemini`:
 
 - Model: `google-cloud/gemini-4-argon`
-- Effort: `AGY_EFFORT=high`
+- Effort: `AGY_EFFORT=medium` in the current working candidate (`submission.yaml`, `serve.py`, and `FRNT-6.2` in `specs/frontier-stage1-readiness/requirements.md`; historical `467d992c` reconstruction used `high`)
 - Agent: Antigravity CLI `agy` 1.4.10
 - Stage 1 branch: `feat/frontier-stage1-readiness`
 - Stage 1 code baseline: `4597775` (2026-11-14). On 2026-11-16 that branch was 9 commits ahead of `main`, and `main` was still `222df50`.
@@ -58,13 +58,13 @@ The harness solves the task it is given and stays task-agnostic. Submission arti
 
 Reading graders from the harness, branching on task ids, and hand-editing `artifacts/` are disqualifying. Protocol and scoring live in `ple-bench/docs/protocol.md` and `ple-bench/docs/rules.md`.
 
-## Current evidence (2026-11-16)
+## Current evidence (2026-11-28)
 
-- No Kaggle submission.
-- No `artifacts/` for agy-gemini.
-- Stage 1 offline tests are recorded in `agy-gemini/specs/frontier-stage1-readiness/tasks.md` as 14 + 6 + 4 passing, plus `kit validate`. This file does not re-certify them.
-- Cached base images had no PDF rasterizer, and task images had not been pulled. Treat drawing reads as unproven on a real task container until a run shows otherwise.
-- The parent gitlink for `agy-gemini` may lag the feature branch. Point it at the commit you mean before describing the workspace as clean.
+- Kaggle Writeups keeps the published Opus 5.5 baseline entry active (`93382` at `22c26a93`, `28/29` usable, mean `0.491242`); Gemini remains an unsubmitted draft (`docs/PLE_WRITEUP_ORIGINAL_GEMINI_2026-11-24.md`, tagged `ple-stage1-gemini-original-467d992` at `467d992c`).
+- `agy-gemini/artifacts/` records the historical `serial29` export (`3` usable: `data-center-site-model` `1.0`, `cooling-water-flush-plan` `0.266667`, `data-hall-device-takeoff` `0.243478`; mean `0.052074` over `29` tasks; `9` empty, `17` missing).
+- Offline `$0` verification on the current working tree (including `FRNT-4.7` high-resolution raster programmatic Python guidance & 50-step initial deliverable checkpoint and `FRNT-6.2` `AGY_EFFORT=medium` spec reconciliation) passes `40` tests (`9` subtests) in `agy-gemini/tests/`, `kit validate`, and `kit artifacts` (exit `0` with `harness changed` warnings), plus `2/2` tests in `ple-bench/kit/model_proxy/test_budget_guard.py`; `467d992c` passes `31/31` unit tests and passed the live local smoke (`hello.txt` / `done` in `459 s`).
+- Local model proxy `:4000` is unloaded (`$0.00` compute freeze active; `budget_guard.py` defaults to `$0` cap and `$0` per-request ceiling).
+- The parent gitlink for `agy-gemini` may lag the feature branch (and uncommitted working edits sit on top of `b145b86f`). Point it at the commit you mean before describing the workspace as clean.
 - The 2026-11-10 spec hold (no smoke run, payloads uninspected) stopped on 2026-11-16. That dated writeup stays history. Public dev tasks may be inspected to explain a grader result.
 
 ## Checks
